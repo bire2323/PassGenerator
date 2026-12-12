@@ -18,6 +18,7 @@ export function PasswordGenerator({
   showStrength = true,
   onPasswordChange,
   className = '',
+  embedded = false,
 }) {
   const {
     password,
@@ -37,32 +38,36 @@ export function PasswordGenerator({
     copy(password);
   }, [copy, password]);
 
-  return (
-    <div className={`spg-root ${className}`.trim()}>
-      <div className="spg-card">
-        {showHeader && <GeneratorHeader />}
+  const content = (
+    <>
+      {showHeader && <GeneratorHeader />}
 
-        <PasswordDisplay password={password} onRefresh={regenerate} onCopy={handleCopy} />
+      <PasswordDisplay password={password} onRefresh={regenerate} onCopy={handleCopy} />
 
-        {showStrength && <StrengthIndicator strength={strength} />}
+      {showStrength && <StrengthIndicator strength={strength} />}
 
-        <div className="spg-divider" aria-hidden="true" />
+      <div className="spg-divider" aria-hidden="true" />
 
-        <PasswordLengthSlider
-          length={length}
-          min={safeMin}
-          max={safeMax}
-          onChange={setLength}
-        />
+      <PasswordLengthSlider
+        length={length}
+        min={safeMin}
+        max={safeMax}
+        onChange={setLength}
+      />
 
-        <div className="spg-divider" aria-hidden="true" />
+      <div className="spg-divider" aria-hidden="true" />
 
-        <CharacterOptions options={options} onToggle={toggleOption} />
+      <CharacterOptions options={options} onToggle={toggleOption} />
 
-        <div className="spg-generate-wrap">
-          <GenerateButton onClick={regenerate} />
-        </div>
+      <div className="spg-generate-wrap">
+        <GenerateButton onClick={regenerate} />
       </div>
+    </>
+  );
+
+  return (
+    <div className={`spg-root ${embedded ? 'is-embedded' : ''} ${className}`.trim()}>
+      {embedded ? <div className="spg-embedded">{content}</div> : <div className="spg-card">{content}</div>}
 
       <ToastNotification
         visible={toastVisible}

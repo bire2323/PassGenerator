@@ -1,16 +1,96 @@
-# React + Vite
+﻿# SECUREPASS — Modular Password Utility (React)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+SECUREPASS is a premium dark cybersecurity-styled React app containing two independent, reusable tools:
 
-Currently, two official plugins are available:
+1. **Password Generator** (`src/components/password-generator`)
+2. **Password Strength Checker** (`src/components/password-strength-checker`)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Both tools run locally in the browser and are designed as portable modules.
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 1. Smart Password Generator
+- Cryptographically secure generation using `window.crypto.getRandomValues()`
+- Rejection sampling (no modulo bias)
+- Length control (configurable; app uses 4-32)
+- Uppercase/lowercase/numbers/symbols toggles
+- Guarantees at least one char per enabled category
+- Strength indicator (estimate)
+- Copy to clipboard with toast feedback
 
-## Expanding the ESLint configuration
+### 2. Password Strength Checker
+- Real-time local analysis as user types
+- 5-segment strength meter (VERY WEAK to STRONG)
+- Checks length, character variety, common patterns, repeated chars, sequences
+- Contextual improvement suggestions
+- Show/hide and clear controls
+- Privacy-first: no network/storage/logging of entered passwords
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+## Build / lint
+
+```bash
+npm run lint
+npm run build
+```
+
+## Project structure
+
+```text
+src/
+  components/
+    password-generator/          # independent reusable module
+    password-strength-checker/   # independent reusable module
+  App.jsx                        # integrates both modules with tab switcher
+  index.css                      # app shell styles
+  main.jsx
+```
+
+## Using the modules separately
+
+### Password Generator
+
+```jsx
+import { PasswordGenerator } from './components/password-generator';
+
+export default function Page() {
+  return <PasswordGenerator defaultLength={16} minLength={8} maxLength={32} />;
+}
+```
+
+See full docs: `src/components/password-generator/README.md`
+
+### Password Strength Checker
+
+```jsx
+import { PasswordStrengthChecker } from './components/password-strength-checker';
+
+export default function Page() {
+  return <PasswordStrengthChecker showAnalysis={true} showSuggestions={true} />;
+}
+```
+
+See full docs: `src/components/password-strength-checker/README.md`
+
+## Security & privacy notes
+
+- Password generation uses the Web Crypto API locally.
+- Password strength checking is performed locally in the browser.
+- No passwords are sent to a server.
+- No passwords are stored in localStorage/sessionStorage/cookies.
+- No passwords are logged to console or analytics.
+- Strength scores are heuristic estimates, not guarantees.
+- The checker does not perform breach-database lookups.
+- Use test passwords only when evaluating the checker on untrusted sites.
+
+## Tech stack
+
+- React 19
+- Vite
+- Tailwind CSS v4 (project setup) + module-scoped CSS files
