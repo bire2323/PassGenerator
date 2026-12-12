@@ -25,8 +25,10 @@ function shuffleArray(items) {
   return array;
 }
 
-export function generatePassword({ length, options }) {
-  const safeLength = Math.min(32, Math.max(8, Number(length) || 16));
+export function generatePassword({ length, options, minLength = 4, maxLength = 128 }) {
+  const safeMin = Math.min(maxLength, Math.max(4, Number(minLength) || 4));
+  const safeMax = Math.max(safeMin, Number(maxLength) || 32);
+  const safeLength = Math.min(safeMax, Math.max(safeMin, Number(length) || 16));
   const enabledKeys = Object.keys(CHARACTER_SETS).filter((key) => options?.[key]);
   if (enabledKeys.length === 0) return '';
 

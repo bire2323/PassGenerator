@@ -53,11 +53,11 @@ export default function App() {
           </p>
           <PasswordGenerator
             defaultLength={16}
-            minLength={8}
+            minLength={4}
             maxLength={32}
             showHeader={true}
             showStrength={true}
-            onPasswordChange={() => {}}
+            onPasswordChange={() => { }}
           />
           <p className="footnote">Generated locally in your browser using the Web Crypto API.</p>
         </div>

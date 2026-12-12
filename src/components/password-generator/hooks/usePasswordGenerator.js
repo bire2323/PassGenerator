@@ -18,22 +18,22 @@ export function usePasswordGenerator({
   const [length, setLengthState] = useState(initialLength);
   const [options, setOptions] = useState(DEFAULT_OPTIONS);
   const [password, setPassword] = useState(() =>
-    generatePassword({ length: initialLength, options: DEFAULT_OPTIONS })
+    generatePassword({ length: initialLength, options: DEFAULT_OPTIONS, minLength: safeMin, maxLength: safeMax })
   );
 
   const strength = useMemo(() => calculatePasswordStrength(password, options), [password, options]);
 
   const regenerate = useCallback(() => {
-    const next = generatePassword({ length, options });
+    const next = generatePassword({ length, options, minLength: safeMin, maxLength: safeMax });
     setPassword(next);
     return next;
-  }, [length, options]);
+  }, [length, options, safeMin, safeMax]);
 
   const setLength = useCallback(
     (value) => {
       const nextLength = clamp(Number(value) || safeMin, safeMin, safeMax);
       setLengthState(nextLength);
-      const next = generatePassword({ length: nextLength, options });
+      const next = generatePassword({ length: nextLength, options, minLength: safeMin, maxLength: safeMax });
       setPassword(next);
     },
     [options, safeMin, safeMax]
@@ -46,12 +46,12 @@ export function usePasswordGenerator({
         const enabledCount = Object.values(prev).filter(Boolean).length;
         if (prev[key] && enabledCount === 1) return prev;
         const nextOptions = { ...prev, [key]: !prev[key] };
-        const next = generatePassword({ length, options: nextOptions });
+        const next = generatePassword({ length, options: nextOptions, minLength: safeMin, maxLength: safeMax });
         setPassword(next);
         return nextOptions;
       });
     },
-    [length]
+    [length, safeMin, safeMax]
   );
 
   useEffect(() => {

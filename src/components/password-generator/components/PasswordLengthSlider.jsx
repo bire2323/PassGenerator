@@ -1,6 +1,11 @@
 ﻿export function PasswordLengthSlider({ length, min, max, onChange }) {
-  const markers = [8, 12, 16, 20, 24, 28, 32];
-  const percent = ((length - min) / (max - min)) * 100;
+  const base = [4, 8, 12, 16, 20, 24, 28, 32];
+  const markers = [...new Set([min, ...base, max])]
+    .filter((m) => m >= min && m <= max)
+    .sort((a, b) => a - b);
+  const displayMarkers = markers.length >= 2 ? markers : [min, max].filter((v, i, arr) => arr.indexOf(v) === i);
+  const range = Math.max(1, max - min);
+  const percent = ((length - min) / range) * 100;
 
   return (
     <div className="spg-length">
@@ -26,7 +31,7 @@
         />
       </div>
       <div className="spg-length-markers" aria-hidden="true">
-        {markers.map((m) => (
+        {displayMarkers.map((m) => (
           <span key={m} className={`spg-marker ${m === length ? 'is-current' : ''}`}>{m}</span>
         ))}
       </div>
