@@ -1,0 +1,258 @@
+﻿@import "tailwindcss";
+
+:root {
+  --page-bg: #080C13;
+  --page-bg-2: #0B1018;
+  --nav-bg: #0C121B;
+  --nav-border: #1E2A38;
+  --text: #DCE6F2;
+  --text-muted: #8A97A8;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: var(--page-bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+button {
+  font: inherit;
+}
+
+#root {
+  min-height: 100vh;
+}
+/* App layout */
+.app-shell {
+  min-height: 100vh;
+  background: #080C13;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.ambient {
+  position: fixed;
+  border-radius: 999px;
+  filter: blur(1px);
+  pointer-events: none;
+  z-index: 0;
+}
+.ambient-emerald {
+  top: 60px;
+  right: 10%;
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(ellipse at center, rgba(16, 185, 129, 0.16) 0%, rgba(16, 185, 129, 0.06) 28%, rgba(16, 185, 129, 0.0) 70%);
+  filter: blur(40px);
+}
+.ambient-indigo {
+  bottom: 6%;
+  left: 8%;
+  width: 560px;
+  height: 560px;
+  background: radial-gradient(ellipse at center, rgba(99, 102, 241, 0.14) 0%, rgba(88, 80, 200, 0.05) 30%, rgba(88, 80, 200, 0.0) 72%);
+  filter: blur(50px);
+}
+
+/* Nav */
+.top-nav {
+  position: relative;
+  z-index: 2;
+  height: 58px;
+  background: #0C121B;
+  border-bottom: 1px solid #1E2A38;
+}
+.top-nav-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  height: 100%;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.brand-block {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.brand-icon {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #10B981;
+  flex-shrink: 0;
+}
+.brand-name {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.brand-secure {
+  color: #F1F5F9;
+}
+.brand-pass {
+  color: #7C86F5;
+}
+.brand-divider {
+  width: 1px;
+  height: 18px;
+  background: #2A3748;
+  margin: 0 8px;
+  flex-shrink: 0;
+}
+.brand-sub {
+  font-size: 14px;
+  color: #8A97A8;
+  white-space: nowrap;
+  font-weight: 400;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.status-pill {
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #151C26;
+  border: 1px solid #253142;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #AAB6C5;
+}
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10B981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+  flex-shrink: 0;
+}
+.status-text {
+  font-size: 12px;
+  font-weight: 500;
+  color: #AAB6C5;
+  white-space: nowrap;
+}
+.avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: #1A2330;
+  border: 1px solid #2A3748;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #9AA8B9;
+  flex-shrink: 0;
+}
+
+/* Main */
+.main-stage {
+  position: relative;
+  z-index: 1;
+  min-height: calc(100vh - 58px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 56px 24px 40px;
+}
+.content-wrap {
+  width: 100%;
+  max-width: 605px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.eyebrow {
+  margin: 0 0 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: #7E8EA1;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-transform: uppercase;
+}
+.eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10B981;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+}
+.footnote {
+  margin: 18px 0 0;
+  font-size: 12px;
+  color: #6E7E91;
+  text-align: center;
+}
+
+@media (max-width: 800px) {
+  .brand-sub {
+    display: none;
+  }
+  .brand-divider {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .top-nav-inner {
+    padding: 0 16px;
+  }
+  .main-stage {
+    padding: 32px 16px 28px;
+    min-height: calc(100vh - 58px);
+  }
+  .status-pill {
+    display: none;
+  }
+  .ambient-emerald {
+    width: 320px;
+    height: 320px;
+    right: -40px;
+  }
+  .ambient-indigo {
+    width: 320px;
+    height: 320px;
+    left: -60px;
+  }
+  .eyebrow {
+    font-size: 10px;
+    text-align: center;
+  }
+}
+@media (max-width: 420px) {
+  .brand-name {
+    font-size: 16px;
+  }
+  .content-wrap {
+    max-width: 100%;
+  }
+}
